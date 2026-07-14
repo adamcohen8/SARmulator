@@ -40,7 +40,7 @@ def plot_space_2d(img: np.ndarray, radar=None, cmap: str = 'bone', title: str = 
     # Determine extent
     extent = [
         az_vector_m[0], az_vector_m[-1],      # X axis → Azimuth
-        range_vector_m[-1], range_vector_m[0] # Y axis → Range (flip to have near at top)
+        range_vector_m[0], range_vector_m[-1]  # Y axis → Range (far at top)
     ]
 
     if window is not None:
@@ -66,10 +66,10 @@ def plot_space_2d(img: np.ndarray, radar=None, cmap: str = 'bone', title: str = 
         range_cropped = range_vector_m[range_slice]
         az_cropped = az_vector_m[az_slice]
 
-        # **EXTENT: X=left→right, Y=far(bottom)→near(top) = FLIPPED**
+        # **EXTENT: X=left→right, Y=near(bottom)→far(top)**
         extent = [
             az_cropped[0], az_cropped[-1],  # X: Az min→max
-            range_cropped[-1], range_cropped[0]  # Y: far→near (TOP=near)
+            range_cropped[0], range_cropped[-1]  # Y: near→far (TOP=far)
         ]
 
         img = img_cropped
@@ -78,9 +78,13 @@ def plot_space_2d(img: np.ndarray, radar=None, cmap: str = 'bone', title: str = 
     if db:
         magnitude = np.abs(img)
         display = 20.0 * np.log10(np.maximum(magnitude, np.finfo(float).tiny))
-        plt.imshow(display, aspect='auto', cmap=cmap, extent=extent)
+        plt.imshow(
+            display, aspect='auto', cmap=cmap, extent=extent, origin='lower'
+        )
     else:
-        plt.imshow(np.abs(img), aspect='auto', extent=extent, cmap=cmap)
+        plt.imshow(
+            np.abs(img), aspect='auto', extent=extent, cmap=cmap, origin='lower'
+        )
     plt.xlabel('Azimuth (m)')
     plt.ylabel('Range (m)')
     plt.colorbar(label='Amplitude (dB)' if db else 'Amplitude')

@@ -6,6 +6,10 @@ All notable user-visible changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrected spatial-image display orientation so farther range is at the top.
+
 ## [0.3.0] - 2026-07-14
 
 ### Added

@@ -1,6 +1,7 @@
 import json
 
 import jax.numpy as jnp
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
@@ -367,3 +368,23 @@ def test_impulse_response_can_measure_a_non_dominant_target():
 
 def test_bvh_visibility_uses_scale_aware_pullback_by_default():
     assert sar.BVHVisibility().endpoint_pullback_m is None
+
+
+@pytest.mark.parametrize("db", [False, True])
+def test_space_plot_places_far_range_at_the_top(monkeypatch, db):
+    monkeypatch.setattr(plt, "show", lambda: None)
+    image = np.ones((3, 3), dtype=complex)
+    range_axis = np.array([-2.0, 0.0, 2.0])
+    cross_axis = np.array([-1.0, 0.0, 1.0])
+
+    sar.plot_space_2d(
+        image,
+        range_axis_m=range_axis,
+        azimuth_axis_m=cross_axis,
+        db=db,
+    )
+    rendered = plt.gca().images[-1]
+    assert rendered.origin == "lower"
+    np.testing.assert_allclose(rendered.get_extent(), [-1.0, 1.0, -2.0, 2.0])
+    assert plt.gca().get_ylim() == pytest.approx((-2.0, 2.0))
+    plt.close()

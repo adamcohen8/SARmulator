@@ -65,6 +65,8 @@ visibility loss, processing windows, and other losses are excluded.
 - PFA consumes differential spatial-frequency phase history. Its
   `input_phase_reference` guard prevents applying reference motion compensation
   twice.
+- Spatial image plots place increasing/farther range toward the top of the
+  display and decreasing/nearer range toward the bottom.
 - Dechirp-on-receive produces time samples or a unitary FFT into beat-frequency
   range bins. Beat frequency maps to delay/range; it is not transmitted RF
   frequency and is not interchangeable with PFA input. `DerampedData.data_axis`

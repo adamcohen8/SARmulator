@@ -335,6 +335,7 @@ def test_image_frames_and_processing_scaling_are_explicit():
     np.testing.assert_allclose(
         slc.coordinate_frame.axes @ slc.coordinate_frame.axes.T,
         np.eye(3),
+        atol=1e-14,
     )
     assert np.linalg.det(slc.coordinate_frame.axes) == pytest.approx(1.0)
     assert "uncalibrated processing gain" in slc.signal_units

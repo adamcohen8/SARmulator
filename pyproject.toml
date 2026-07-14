@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarmulator"
+dynamic = ["version"]
+description = "Synthetic aperture radar simulation and image-formation tools"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Adam Cohen" }]
+keywords = [
+    "synthetic-aperture-radar",
+    "radar",
+    "simulation",
+    "signal-processing",
+    "image-formation",
+]
+dependencies = [
+    "jax>=0.4.31",
+    "matplotlib>=3.5",
+    "numpy>=1.24",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/adamcohen8/SARmulator"
+Documentation = "https://github.com/adamcohen8/SARmulator/tree/main/docs"
+Issues = "https://github.com/adamcohen8/SARmulator/issues"
+Source = "https://github.com/adamcohen8/SARmulator"
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sarmulator._version.__version__" }
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

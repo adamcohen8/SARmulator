@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a SAR model, processing stage, or API improvement.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What workflow or decision would this feature enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe inputs, outputs, units, array shapes, and compatibility needs.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation approach
+      description: Which canonical case, dataset, or published result can validate it?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
